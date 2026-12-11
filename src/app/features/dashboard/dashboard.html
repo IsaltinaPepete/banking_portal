@@ -1,0 +1,22 @@
+<h1>{{ title }}</h1>
+
+
+<input
+  type="text"
+  [formControl]="searchControl"
+  placeholder="Pesquisar cliente..."
+/>
+
+<p>
+  Resultados encontrados: {{ filteredCustomers().length }}
+</p>
+
+@for (customer of filteredCustomers(); track customer.id) {
+
+  <p>{{ customer.name | uppercase }}</p>
+
+} @empty {
+
+  <p>Nenhum cliente encontrado.</p>
+
+}

@@ -1,0 +1,66 @@
+<aside
+  class="sidebar"
+  [class.collapsed]="collapsed()">
+
+  <div class="brand">
+
+    <svg lucideLandmark [size]="28"></svg>
+
+    @if (!collapsed()) {
+      <span>Banking Portal</span>
+    }
+
+  </div>
+
+  <nav class="navigation" aria-label="Menu principal">
+
+    @if (!collapsed()) {
+      <span class="menu-title">
+        MENU PRINCIPAL
+      </span>
+    }
+
+    @for (item of menuItems; track item.route) {
+
+      <a
+        class="nav-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.exact }"
+        ariaCurrentWhenActive="page"
+        [attr.aria-label]="item.label"
+        [attr.title]="item.label">
+
+        <svg
+          [lucideIcon]="item.icon"
+          [size]="20">
+        </svg>
+
+        @if (!collapsed()) {
+          <span>{{ item.label }}</span>
+        }
+
+      </a>
+
+    }
+
+  </nav>
+
+  <div class="sidebar-footer">
+
+    <a
+      class="nav-item"
+      routerLink="/auth/login"
+      aria-label="Ir para login">
+
+      <svg lucideLogOut [size]="20"></svg>
+
+      @if (!collapsed()) {
+        <span>Sair</span>
+      }
+
+    </a>
+
+  </div>
+
+</aside>
